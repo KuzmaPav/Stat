@@ -1,0 +1,74 @@
+Table districts {
+  code char(6) [pk, not null]
+  name varchar(100) [not null]
+}
+
+Table municipalities {
+  code int [pk, not null]
+  name varchar(120) [not null]
+  district_code char(6) [ref: > districts.code, not null]
+
+  population_total int [not null]
+  population_men int [not null]
+  population_women int [not null]
+  average_age_total decimal(5,2) [not null]
+  average_age_men decimal(5,2) [not null]
+  average_age_women decimal(5,2) [not null]
+}
+
+Table facility_types {
+  id int [pk, not null]
+  name varchar(200) [not null]
+}
+
+Table doctors {
+  ico char(8) [pk, not null]      
+  municipality_code int [ref: > municipalities.code]
+}
+
+Table facilities {
+  id int [pk, not null]
+  code varchar(20) [not null, unique]
+  name varchar(255) [not null]
+  municipality_code int [ref: > municipalities.code]
+  provider_ico char(8) [ref: > doctors.ico]
+  lat double [not null]
+  lng double [not null]
+}
+
+
+Table facility_facility_types {
+  facility_id int [ref: > facilities.id, not null]
+  type_id int [ref: > facility_types.id, not null]
+  Note: 'PK(facility_id, type_id)'
+}
+
+Table care_fields {
+  id int [pk, not null]
+  name varchar(200)
+}
+Table care_types {
+  id int [pk, not null]
+  name varchar(200)
+}
+Table care_forms {
+  id int [pk, not null]
+  name varchar(200)
+}
+
+
+Table facility_care_fields {
+  facility_id int [ref: > facilities.id, not null]
+  care_field_id int [ref: > care_fields.id, not null]
+  Note: 'PK(facility_id, care_field_id)'
+}
+Table facility_care_types {
+  facility_id int [ref: > facilities.id, not null]
+  care_type_id int [ref: > care_types.id, not null]
+  Note: 'PK(facility_id, care_type_id)'
+}
+Table facility_care_forms {
+  facility_id int [ref: > facilities.id, not null]
+  care_form_id int [ref: > care_forms.id, not null]
+  Note: 'PK(facility_id, care_form_id)'
+}
